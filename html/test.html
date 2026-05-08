@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索自然之美</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            display: flex;
+            flex-direction: column; /* 设置为列方向，以便内容在导航栏下方 */
+            justify-content: flex-start; /* 从顶部开始 */
+            align-items: center;
+            height: 100vh;
+            background-image:url("../images/1.jpg");
+            background-size: 1700px 900px;
+            background-color: white;
+            background-repeat: no-repeat;
+        }
+        .navbar li:first-child {
+            margin-right: auto;
+        }
+        .navbar li:first-child span {
+            font-family: '华文楷体', sans-serif;
+            font-size: 2em;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+        .navbar {
+            list-style-type: none;
+            margin: 0;
+            border: none;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.6);
+            background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(135, 206, 235, 0.8), rgba(255, 255, 255, 0.6));
+            position: fixed;
+            top: 0;
+            height: 80px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end; /* 子元素靠右对齐 */
+            align-items: center; /* 子元素垂直居中 */
+            z-index: 1000; /* 提高层叠顺序 */
+        }
+        .navbar a{
+            transform: translateY(1px);
+            font-family: '华文楷体', sans-serif;
+            font-size: 1.2em;
+            font-weight: bold;
+
+        }
+        .navbar li {
+            margin-right: 25px;
+            list-style-type: none;
+            position: relative;
+        }
+        .navbar li a {
+            display: inline-block;
+            color: black;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            text-align: center;
+            padding: 5px 20px;
+            text-decoration: none;
+            transition: border-color 0.3s ease;
+        }
+        .navbar li a:hover {
+            background-color: rgba(255, 255, 255);
+            border-radius: 50px;
+            box-shadow: 0 0 5px deepskyblue,
+            0 0 10px white;
+        }
+        .dropdown {
+            display: none;
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 16px 0 rgba(244, 7, 7, 0.3);
+            padding: 0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            z-index: 1;
+            width: 94px;
+        }
+        .navbar li:hover .dropdown {
+            display: block;
+        }
+        .dropdown a {
+            color: black;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: block;
+            border-radius: 0 !important;
+            box-shadow: none;!important;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1) !important;
+            width: 50px;
+        }
+        .dropdown a:hover {
+            background-color: black;
+        }
+        .natural-scenery{
+            color: white;
+            padding: 33% 70%  5% 5%;
+        }
+        h2{
+            color: white;
+            font-size: 2em;
+        }
+        p{
+            font-family:'宋体',sans-serif;
+            font-size: 1.1em;
+            color:white;
+            padding :3px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        .slider-container {
+            position: fixed;
+            top: 150px; /* 修改为你想要的值 */
+            right: 150px; /* 修改为你想要的值 */
+            padding: 20px 70px;
+            height: 60%;
+            width: 50%; /* 根据需要设置宽度 */
+            overflow: hidden;
+        }
+        .slides {
+            position: relative; /* 使得幻灯片可以相对于此容器进行绝对定位 */
+            height: 100%; /* 假设和容器等高 */
+        }
+        .slide {
+            position: absolute; /* 堆叠幻灯片 */
+            top: 0;
+            left: 0;
+            width: 100%; /* 幻灯片宽度等于容器宽度 */
+            height: 100%; /* 幻灯片高度等于容器高度 */
+            object-fit: cover; /* 确保图片覆盖整个幻灯片区域 */
+            opacity: 0; /* 默认隐藏所有幻灯片 */
+            transition: opacity 0.5s ease; /* 添加过渡效果 */
+        }
+        .slide.active {
+            opacity: 1; /* 仅显示活动幻灯片 */
+            z-index: 2; /* 确保活动幻灯片在顶部 */
+        }
+
+        .arrow {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            font-size: 40px;
+            color: whitesmoke;
+            background-color: rgba(0, 0, 0, 0.3)!important; /* 正确使用!important */
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .left {
+            left: 10px;
+        }
+
+        .right {
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="natural-scenery">
+    <h2>欢迎来到自然的世界</h2>
+    <p>在这里，我们将一起探索大自然的壮丽景色，感受大自然的神奇魅力。</p>
+    <p>从雄伟的山脉到深邃的海洋，从繁茂的森林到广袤的沙漠，每一个角落都有着它独特的美。</p>
+</div>
+<nav>
+    <ul class="navbar">
+        <li><span>探索自然之美</span></li>
+        <li><a href="test.html" style="">首页</a></li>
+        <li>
+            <a href="#">探索陆地</a>
+            <ul class="dropdown">
+                <li><a href="text 1.html">山脉</a></li>
+                <li><a href="text 2.html">森林</a></li>
+                <li><a href="text 3.html">沙漠</a></li>
+            </ul>
+        </li>
+        <li><a href="text 4.html">探索海洋</a></li>
+        <li>
+            <a href="#">探索天空</a>
+            <ul class="dropdown">
+                <li><a href="text 5.html">日出(落)</a></li>
+                <li><a href="text 6.html">星空</a></li>
+            </ul>
+        </li>
+        <li><a href="text 7.html">自然画廊</a></li>
+    </ul>
+</nav>
+<div class="slider-container">
+    <div class="slides">
+        <img src="../images/2.jpg" alt="山脉1" class="slide active">
+        <img src="../images/3.jpg" alt="山脉2" class="slide">
+        <img src="../images/4.jpg" alt="森林1" class="slide">
+        <img src="../images/5.jpg" alt="森林2" class="slide">
+        <img src="../images/6.jpg" alt="沙漠1" class="slide">
+        <img src="../images/7.jpg" alt="沙漠2" class="slide">
+        <img src="../images/8.jpg" alt="海洋" class="slide">
+        <img src="../images/9.jpg" alt="海洋" class="slide">
+        <img src="../images/10.jpg" alt="日出" class="slide">
+        <img src="../images/11.jpg" alt="日出" class="slide">
+        <img src="../images/12.jpg" alt="星空" class="slide">
+        <img src="../images/13.jpg" alt="星空" class="slide">
+        <video id="myVideo" src="" class="slide" ></video>
+    </div>
+    <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+    <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+</div>
+<script type="text/javascript" src="fangxiang.js"></script>
+<main class="content">
+
+</main>
+
+</body>
+</html>

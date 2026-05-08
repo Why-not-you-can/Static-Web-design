@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>沙漠</title>
+    <link rel="stylesheet" type="text/css" href="mycss1.css">
+    <style>
+        body{
+            display: flex;
+            background-image: url("../images/7.jpg");
+            background-repeat: no-repeat;
+            background-size:1700px 860px;
+            flex-direction: column; /* 设置为列方向，以便内容在导航栏下方 */
+            justify-content: flex-start; /* 从顶部开始 */
+            align-items: center;
+            overflow-x: hidden;
+        }
+        .pdf{
+            color:gold;
+            margin-top: 35%;
+            margin-right: 50%;
+        }
+        h3{
+            margin-left: 15px;
+            font-size: 2.2em;
+        }
+        p{
+            font-family:'宋体',sans-serif;
+            font-size: 1.5em;
+            white-space: nowrap;
+            margin-top: 20px;
+        }
+        .text{
+            margin-top:-35%;
+            margin-right: 50%;
+            color: white;
+        }
+        .text p{
+            color: #ffa81b;
+            font-family: '宋体', sans-serif;
+            font-weight: bolder;
+        }
+        .slider-container {
+            position: fixed;
+            top: 150px; /* 修改为你想要的值 */
+            right: 30px; /* 修改为你想要的值 */
+            padding: 20px 70px;
+            height: 50%;
+            width: 45%; /* 根据需要设置宽度 */
+            overflow: hidden;
+
+        }
+        .slides {
+            position: relative; /* 使得幻灯片可以相对于此容器进行绝对定位 */
+            height: 100%; /* 假设和容器等高 */
+
+        }
+        .slide {
+            position: absolute; /* 堆叠幻灯片 */
+            top: 0;
+            left: 0;
+            width: 100%; /* 幻灯片宽度等于容器宽度 */
+            height: 100%; /* 幻灯片高度等于容器高度 */
+            object-fit: fill; /* 确保图片覆盖整个幻灯片区域 */
+            opacity: 0; /* 默认隐藏所有幻灯片 */
+            transition: opacity 0.5s ease; /* 添加过渡效果 */
+
+        }
+        .slide.active {
+            opacity: 1; /* 仅显示活动幻灯片 */
+            z-index: 2; /* 确保活动幻灯片在顶部 */
+        }
+
+        .arrow {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            font-size: 40px;
+            color: whitesmoke;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .left {
+            left: 10px;
+        }
+
+        .right {
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <ul class="navbar">
+        <li><span>探索自然之美</span></li>
+        <li><a href="test.html" style="">首页</a></li>
+        <li>
+            <a href="#">探索陆地</a>
+            <ul class="dropdown">
+                <li><a href="text 1.html">山脉</a></li>
+                <li><a href="text 2.html">森林</a></li>
+                <li><a href="text 3.html">沙漠</a></li>
+            </ul>
+        </li>
+        <li><a href="text 4.html">探索海洋</a></li>
+        <li>
+            <a href="#">探索天空</a>
+            <ul class="dropdown">
+                <li><a href="text 5.html">日出(落)</a></li>
+                <li><a href="text 6.html">星空</a></li>
+            </ul>
+        </li>
+        <li><a href="text 7.html">自然画廊</a></li>
+    </ul>
+</nav>
+<div class="pdf">
+    <h3>沙漠</h3>
+    <p>“沙漠之沙，诉说着无尽时光的故事：</p>
+    <p>从远古的风尘到今日的寂静，从未来的辽阔，</p>
+    <p>每一粒沙子，每一片沙丘，都是时间雕刻的印记。”</p>
+</div>
+<div class="text">
+    <p>沙漠是地球上极端干燥、植被稀少、主要由沙子</p>
+    <p>和岩石覆盖的广阔地区。它们对全球气候有着重</p>
+    <p>要影响，通过反射大量阳光来降低地球温度。此</p>
+    <p>外，沙漠中还蕴藏着丰富的矿产资源，如石油、</p>
+    <p>天然气和矿产，对全球经济具有重大价值。同时,</p>
+    <p>沙漠环境也为一些独特的动植物提供了生存空间，</p>
+    <p>展现了自然界的多样性和适应性。</p>
+</div>
+<div class="slider-container">
+    <div class="slides">
+        <img src="../images/26.webp" alt="" class="slide active">
+        <img src="../images/27.webp" alt="" class="slide">
+        <img src="../images/28.jpg" alt="" class="slide">
+        <video id="myVideo" src="../video/5.mp4" class="slide" controls></video>
+    </div>
+    <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+    <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+</div>
+<script type="text/javascript" src="fangxiang.js"></script>
+<main class="content">
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>山脉</title>
+    <link rel="stylesheet" type="text/css" href="mycss1.css">
+<style>
+    body{
+        display: flex;
+        background-image: url("../images/3.jpg");
+        background-repeat: no-repeat;
+        background-size:1700px 860px;
+        flex-direction: column; /* 设置为列方向，以便内容在导航栏下方 */
+        justify-content: flex-start; /* 从顶部开始 */
+        align-items: center;
+        overflow-x: hidden;
+    }
+    .pdf{
+        color:#fff;
+        margin-top: 35%;
+        margin-right: 50%;
+    }
+    h3{
+        margin-left: 15px;
+        color: rgb(210, 208, 208);
+        font-size: 2.2em;
+    }
+    p{
+        font-family:'宋体',sans-serif;
+        font-size: 1.5em;
+        white-space: nowrap;
+        color: rgb(197, 197, 200);
+        margin-top: 20px;
+    }
+    .text{
+        margin-top:-30%;
+        margin-right: 50%;
+        color: white;
+    }
+    .text p{
+        color: white;
+        font-family: '宋体', sans-serif;
+        font-weight: bolder;
+    }
+    .slider-container {
+        position: fixed;
+        top: 150px; /* 修改为你想要的值 */
+        right: 30px; /* 修改为你想要的值 */
+        padding: 20px 70px;
+        height: 50%;
+        width: 45%; /* 根据需要设置宽度 */
+        overflow: hidden;
+
+    }
+    .slides {
+        position: relative; /* 使得幻灯片可以相对于此容器进行绝对定位 */
+        height: 100%; /* 假设和容器等高 */
+
+    }
+    .slide {
+        position: absolute; /* 堆叠幻灯片 */
+        top: 0;
+        left: 0;
+        width: 100%; /* 幻灯片宽度等于容器宽度 */
+        height: 100%; /* 幻灯片高度等于容器高度 */
+        object-fit: fill; /* 确保图片覆盖整个幻灯片区域 */
+        opacity: 0; /* 默认隐藏所有幻灯片 */
+        transition: opacity 0.5s ease; /* 添加过渡效果 */
+
+    }
+    .slide.active {
+        opacity: 1; /* 仅显示活动幻灯片 */
+        z-index: 2; /* 确保活动幻灯片在顶部 */
+    }
+
+    .arrow {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        font-size: 40px;
+        color: whitesmoke;
+        background-color: rgba(0, 0, 0, 0.3);
+        padding: 10px;
+        z-index: 10;
+    }
+
+    .left {
+        left: 10px;
+    }
+
+    .right {
+        right: 10px;
+    }
+</style>
+</head>
+<body>
+<nav>
+    <ul class="navbar">
+        <li><span>探索自然之美</span></li>
+        <li><a href="test.html" style="">首页</a></li>
+        <li>
+            <a href="#">探索陆地</a>
+            <ul class="dropdown">
+                <li><a href="text 1.html">山脉</a></li>
+                <li><a href="text 2.html">森林</a></li>
+                <li><a href="text 3.html">沙漠</a></li>
+            </ul>
+        </li>
+        <li><a href="text 4.html">探索海洋</a></li>
+        <li>
+            <a href="#">探索天空</a>
+            <ul class="dropdown">
+                <li><a href="text 5.html">日出(落)</a></li>
+                <li><a href="text 6.html">星空</a></li>
+            </ul>
+        </li>
+        <li><a href="text 7.html">自然画廊</a></li>
+    </ul>
+</nav>
+<div class="pdf">
+    <h3>山脉</h3>
+    <p>“山脉之巅，见证着时间的流转：</p>>
+    <p>从远古的寂静到今日的巍峨，从未来的守望，</p>
+    <p>每一块岩石，每一道沟壑，都是地球历史的篇章。”</p>
+</div>
+<div class="text">
+    <p>山脉是地球表面自然形成的连续、高耸的地形特征，</p>
+    <p>它们不仅塑造了壮丽的自然景观，还对气候、水文</p>
+    <p>、生态以及人类活动产生深远影响。山脉的存在有</p>
+    <p>助于形成独特的生态系统，影响降水分布，为众多</p>
+    <p>物种提供栖息地，并在地理和文化上占据重要地位。</p>
+</div>
+<div class="slider-container">
+    <div class="slides">
+        <img src="../images/20.webp" alt="" class="slide active">
+        <img src="../images/21.jpg" alt="" class="slide">
+        <img src="../images/22.jpg" alt="" class="slide">
+        <video id="myVideo" src="../video/3.mp4" class="slide" controls></video>
+    </div>
+    <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+    <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+</div>
+<script type="text/javascript" src="fangxiang.js"></script>
+<main class="content">
+
+</main>
+
+</body>
+</html>

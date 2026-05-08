@@ -1,0 +1,83 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+.navbar li:first-child {
+    margin-right: auto;
+}
+.navbar li:first-child span {
+    font-family: '华文楷体', sans-serif;
+    font-size: 2em;
+    font-weight: bold;
+    margin-left: 20px;
+}
+.navbar {
+    list-style-type: none;
+    margin: 0;
+    border: none;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.6);
+    background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(135, 206, 235, 0.8), rgba(255, 255, 255, 0.6));
+    position: fixed;
+    top: 0;
+    height: 80px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end; /* 子元素靠右对齐 */
+    align-items: center; /* 子元素垂直居中 */
+    z-index: 1000; /* 提高层叠顺序 */
+}
+.navbar a{
+    transform: translateY(1px);
+    font-family: '华文楷体', sans-serif;
+    font-size: 1.2em;
+    font-weight: bold;
+
+}
+.navbar li {
+    margin-right: 25px;
+    list-style-type: none;
+    position: relative;
+}
+.navbar li a {
+    display: inline-block;
+    color: black;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    text-align: center;
+    padding: 5px 20px;
+    text-decoration: none;
+    transition: border-color 0.3s ease;
+}
+.navbar li a:hover {
+    background-color: rgba(255, 255, 255);
+    border-radius: 50px;
+    box-shadow: 0 0 5px deepskyblue,
+    0 0 10px white;
+}
+.dropdown {
+    display: none;
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 16px 0 rgba(244, 7, 7, 0.3);
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    width: 94px;
+}
+.navbar li:hover .dropdown {
+    display: block;
+}
+.dropdown a {
+    color: black;
+    padding: 10px 20px;
+    text-decoration: none;
+    display: block;
+    border-radius: 0 !important;
+    box-shadow: none;!important;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1) !important;
+    width: 50px;
+}
+.dropdown a:hover {
+    background-color: black;
+}

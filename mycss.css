@@ -1,0 +1,144 @@
+*{
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: white;
+    background-size: cover;
+}
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -100;
+    object-fit: cover;
+    border: none;
+    padding: 0;
+}
+.Login {
+    width: 550px;
+    height: 400px;
+    display: flex;
+    border-radius: 15px;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+            to right bottom,
+            rgba(255,255,255,.7),
+            rgba(255,255,255,.5),
+            rgba(255,255,255,.4)
+    );
+}
+form {
+    color: white;
+    background-color: rgba(235, 235, 235, 0.4);
+    border:2px solid #7f90e8;
+    padding: 50px 35px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+}
+h2 {
+    color: black;
+    font-size:2.2em ;
+    text-align: center;
+    margin-bottom: 20px;
+}
+label {
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: none;
+    border-bottom: 2px solid rgb(177, 230, 217);
+    box-sizing: border-box;
+    outline: none;
+    background-color: rgba(235, 235, 235, 0);
+    color: black;
+}
+::-webkit-input-placeholder {
+    color: black;
+}
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+    background: linear-gradient(to right, white,lightskyblue);
+}
+input[type="submit"] {
+    background: linear-gradient(to right, skyblue, palegreen);
+    color: white;
+    padding: 15px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+input[type="submit"]:hover {
+    background-color: #45a049;
+}
+.form-container {
+}
+.welcome-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.hidden {
+    display: none;
+}
+.welcome-button {
+    position: relative;
+    background: rgba(235, 235, 235, 0);
+    border: none;
+    padding: 25px 120px;
+    font-size: 1.5em;
+    color: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+}
+.welcome-button::before {
+    content: "Welcome!";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 2.5em;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    background: linear-gradient(90deg, white,skyblue, skyblue,white);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 400% 300%;
+    animation: gradient-text 5s linear infinite;
+}
+@keyframes gradient-text {
+    0% {
+        background-position: 0 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+.welcome-button:focus{
+    background: #40c9ff;
+}
